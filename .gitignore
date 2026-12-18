@@ -1,0 +1,14 @@
+# Never commit firmware backups, binaries, APKs, or downloaded tools
+*.img
+*.bin
+*.apk
+*.zip
+backups/
+downloads/
+tools/
+loader/
+apks/
+magisk_stage/
+magisk_work/
+magisk_out/
+module/momobook_open/system/product/app/webview/webview.apk
