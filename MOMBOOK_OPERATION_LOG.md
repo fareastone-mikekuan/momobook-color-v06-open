@@ -383,7 +383,7 @@ HyRead 內建設定原為：
 volumeToTurnPage=true
 ```
 
-已改為：
+曾暫時改為：
 
 ```text
 volumeToTurnPage=false
@@ -395,7 +395,7 @@ volumeToTurnPage=false
 /data/local/tmp/USER_EPUB_SETTING.xml.orig
 ```
 
-### 8.3 安裝 momotune 按鍵監聽
+### 8.3 曾安裝 momotune 按鍵監聽（後已還原）
 
 來源：
 
@@ -413,33 +413,61 @@ momobook-tune\keys\momotune-keys.sh
 
 `gpio-keys.kl` 將 114／115 改成 F11／F12，避免系統直接調音量。
 
-已重新綁定 `gpio-keys` 驅動，`dumpsys input` 顯示：
+曾重新綁定 `gpio-keys` 驅動，`dumpsys input` 顯示：
 
 ```text
 KeyLayoutFile: /data/system/devices/keylayout/gpio-keys.kl
 ```
 
-最終方向：
+暫時測試方向：
 
 ```text
 音量下＝上一頁
 音量上＝下一頁
 ```
 
-每次按鍵只觸發一次右／左邊緊貼邊界的點擊，已確認「按一次只翻一頁」。
+每次按鍵只觸發一次右／左邊緊貼邊界的點擊，曾確認「按一次只翻一頁」。
 
-> 本次重開機後，`service.d` 沒有自動啟動此腳本；曾用 `sh /data/adb/service.d/momotune-keys.sh` 手動啟動。
-> 另一台重做時，重開機後若沒有 `getevent` 程序，必須手動啟動一次。
+> 這套方案會把 Android 看到的音量鍵改成 F11／F12，會讓原廠的長按功能收不到音量鍵。
+> 因此後來已移除 `momotune-keys.sh` 與自訂 `gpio-keys.kl`，並重新綁定驅動。
+
+### 8.4 還原底層按鍵映射
+
+已刪除：
+
+```text
+/data/adb/service.d/momotune-keys.sh
+/data/system/devices/keylayout/gpio-keys.kl
+```
+
+重新綁定 `gpio-keys` 後，`dumpsys input` 已恢復為：
+
+```text
+KeyLayoutFile: /system/usr/keylayout/Generic.kl
+```
+
+已重新開啟 HyRead 的內建音量翻頁：
+
+```text
+volumeToTurnPage=true
+```
+
+目前不再有 `getevent` 按鍵監聽程序，Android 的原廠長按功能可以再次收到音量鍵。
 
 ## 9. 還原方式
 
 ### 9.1 還原 HyRead 音量鍵
 
 ```sh
-cat /data/local/tmp/USER_EPUB_SETTING.xml.orig > \
-  /data/user/0/com.hyread.reader.v3/shared_prefs/USER_EPUB_SETTING.xml
 rm -f /data/system/devices/keylayout/gpio-keys.kl
 rm -f /data/adb/service.d/momotune-keys.sh
+```
+
+若要恢復原本的 HyRead 內建音量翻頁設定，使用：
+
+```sh
+cat /data/local/tmp/USER_EPUB_SETTING.xml.orig > \
+  /data/user/0/com.hyread.reader.v3/shared_prefs/USER_EPUB_SETTING.xml
 ```
 
 再重開機，或重新綁定 `gpio-keys` 驅動。
@@ -491,4 +519,4 @@ pm enable com.softwinner.einklaunchrecent
 6. 切桌面時，停用舊桌面與啟用新桌面必須放在同一條 ADB 指令。
 7. Aurora／HyRead 的 UID 會因機器與安裝順序而變；重新取得 UID，不要照抄 `10109`／`10110`。
 8. HyRead 更新後要重新執行完整編譯；若繪本又閃退，重新套用 9.3 的修正。
-9. 重開機後確認 `momotune-keys.sh` 是否有 `getevent` 程序；沒有就手動啟動。
+9. 不要同時使用自訂 `gpio-keys.kl` 與原廠長按功能；自訂 keylayout 會攔走音量鍵。
