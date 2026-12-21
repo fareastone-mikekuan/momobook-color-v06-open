@@ -48,19 +48,34 @@ tools\RKDevTool\RKDevTool_v3.37_for_window\RKDevTool.exe
 扇区数：475136
 ```
 
-匯出兩份：
+原本匯出兩份：
 
 ```text
 dump1.img
 dump2.img
 ```
 
-本機結果：
+本機原始結果：
 
 - 大小：`243269632` bytes
 - SHA-256：
   `E3B8753298BAC141ADE93FC808397548D88D7756EBD86B9DD70F12B61C89F919`
 - `dump1.img` 與 `dump2.img` 完全一致
+
+專案整理時，`dump2.img` 與從 `dump1.img` 切出的各分區映像未保留。
+目前只保留完整映像：
+
+```text
+backups\dump1.img
+```
+
+此檔已從 `C:\Users\kuanchiacheng\Downloads\dump1.img` 複製到專案根目錄，
+大小與 SHA-256 與原始完整備份一致：
+
+```text
+243269632 bytes
+E3B8753298BAC141ADE93FC808397548D88D7756EBD86B9DD70F12B61C89F919
+```
 
 ### 2.3 本機 GPT 分區
 
@@ -77,7 +92,7 @@ dump2.img
 | `boot_a` | `0x14000` | 196608 | 96 MiB |
 | `boot_b` | `0x44000` | 196608 | 96 MiB |
 
-切出的檔案與開頭驗證：
+原本切出的檔案與開頭驗證：
 
 - `boot_a.img`：`ANDROID!`
 - `boot_b.img`：`ANDROID!`
@@ -95,6 +110,7 @@ vbmeta_b.img 76FF77959F2451EE3838DE5B2D90A0E21017345CAC4F7CE56C9DA7A630EDC752
 ```
 
 > 上面 `vbmeta` 雜湊與分區位址只適用本機；另一台必須重新解析。
+> 目前專案只保留 `dump1.img`，若需要切出分區，請從此完整映像重新解析 GPT。
 
 ## 3. Magisk v31.1 修補與 Root
 
