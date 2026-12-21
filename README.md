@@ -25,6 +25,7 @@
 | 路徑 | 說明 |
 | :--- | :--- |
 | [`download_all.ps1`](./download_all.ps1) | Windows 一鍵下載腳本：自動從官方來源抓齊刷機工具、Loader 原料、Magisk、Cromite WebView 與推薦開源 App，核對 SHA-256 並自動產出無限制 RK3566 Loader |
+| [`MOMBOOK_OPERATION_LOG.md`](./MOMBOOK_OPERATION_LOG.md) | 2026-12-21 本次實機完整操作紀錄：Loader、雙重備份、Magisk、Cromite、Aurora、HyRead、桌面、效能與按鍵修正 |
 | [`SHA256SUMS.md`](./SHA256SUMS.md) | 所有官方下載檔案與 Loader 產出檔的預期 SHA-256 雜湊 |
 | [`scripts/patch_usbplug.py`](./scripts/patch_usbplug.py) | 解除 Rockchip 官方 `rk356x_usbplug_v1.17.bin` 的 32MiB 讀取上限（僅修改 8 bytes，內建雜湊核對） |
 | [`scripts/build_ldr.py`](./scripts/build_ldr.py) | 打包 RK3566 BootROM 可接受的 `LDR ` / NEWIDB 格式 Loader（只載入 RAM、不寫 eMMC） |
